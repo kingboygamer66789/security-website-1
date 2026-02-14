@@ -1,0 +1,14 @@
+body { font-family: Arial, sans-serif; background:#f5f7fa; margin:0; padding:0; }
+.topbar{background:#1f6feb;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}
+.container{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;padding:20px}
+.panel{background:#fff;border-radius:6px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+.card{max-width:420px;margin:80px auto;padding:20px;background:#fff;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,0.08)}
+label{display:block;margin-top:8px}
+input[type=text], input[type=password], input{width:100%;padding:8px;margin-top:6px;border:1px solid #ddd;border-radius:4px}
+button{margin-top:12px;padding:8px 12px;background:#1f6feb;color:#fff;border:none;border-radius:4px}
+.muted{color:#666;font-size:13px;margin-top:10px}
+.flashes{list-style:none;padding:0}
+.flashes li{padding:6px;border-radius:4px;margin-bottom:6px}
+.success{background:#e6f4ea;color:#176e3a}
+.danger{background:#fdecea;color:#a12a2a}
+.info{background:#eaf4fd;color:#0b57a4}

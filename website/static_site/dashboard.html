@@ -1,0 +1,152 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>University Security Dashboard</h1>
+      <div id="right" class="right"></div>
+    </header>
+
+    <!-- right vertical icon nav -->
+    <aside id="sideNav" class="side-nav" aria-hidden="false"></aside>
+
+    <div class="container" id="main">
+      <!-- welcome panel (shown first after login) -->
+      <section class="panel" id="welcomePanel">
+        <button class="panel-close" type="button" onclick="document.getElementById('welcomePanel').classList.add('hidden')">✕</button>
+        <!-- populated by JS with role-specific greeting -->
+      </section>
+
+      <!-- Live Camera Feed -->
+      <section class="panel hidden" id="cameraFeedPanel">
+        <button class="panel-close" type="button" onclick="document.getElementById('cameraFeedPanel').classList.add('hidden')">✕</button>
+        <h3>📹 Live Camera Feed</h3>
+        <div id="camera_feed_content" style="padding:20px;text-align:center;background:rgba(42,111,219,0.04);border-radius:8px">
+          <p style="color:#c23a3a;font-weight:600">⚠️ Unavailable</p>
+          <p class="muted">No cameras connected — live feed unavailable.</p>
+        </div>
+        <p class="muted">For demonstration purpose only</p>
+      </section>
+
+      <!-- Cameras Control -->
+      <section class="panel hidden" id="cameras">
+        <button class="panel-close" type="button" onclick="document.getElementById('cameras').classList.add('hidden')">✕</button>
+        <h3>🎥 Cameras Control</h3>
+        <div id="camera_control_list"></div>
+        <p class="muted">For demonstration purpose only</p>
+      </section>
+
+      <!-- Face Detection -->
+      <section class="panel hidden" id="faceDetectionPanel">
+        <button class="panel-close" type="button" onclick="document.getElementById('faceDetectionPanel').classList.add('hidden')">✕</button>
+        <h3>👤 Face Detection</h3>
+        <div id="face_detection_list"></div>
+        <p class="muted">For demonstration purpose only</p>
+      </section>
+
+      <!-- Camera Status -->
+      <section class="panel hidden" id="cameraStatusPanel">
+        <button class="panel-close" type="button" onclick="document.getElementById('cameraStatusPanel').classList.add('hidden')">✕</button>
+        <h3>📡 Camera Status</h3>
+        <div id="camera_status_list"></div>
+        <p class="muted">For demonstration purpose only</p>
+      </section>
+
+      <!-- Authorized Persons -->
+      <section class="panel hidden" id="authorizedPanel">
+        <button class="panel-close" type="button" onclick="document.getElementById('authorizedPanel').classList.add('hidden')">✕</button>
+        <h3>👥 Authorized Persons</h3>
+        <ul id="authorized_list"></ul>
+        <h4>Unauthorized / Unknown</h4>
+        <ul id="unauthorized_list"></ul>
+        <p class="muted">For demonstration purpose only</p>
+      </section>
+
+      <!-- Visitors -->
+      <section class="panel hidden" id="visitorsPanel">
+        <button class="panel-close" type="button" onclick="document.getElementById('visitorsPanel').classList.add('hidden')">✕</button>
+        <h3>📋 Visitors Log</h3>
+        <div id="visitors_content"></div>
+        <p class="muted">For demonstration purpose only</p>
+      </section>
+
+      <!-- Visits -->
+      <section class="panel hidden" id="visitsPanel">
+        <button class="panel-close" type="button" onclick="document.getElementById('visitsPanel').classList.add('hidden')">✕</button>
+        <h3>🚪 Visits Today</h3>
+        <ul id="visits_list"></ul>
+        <p class="muted">For demonstration purpose only</p>
+      </section>
+
+      <!-- Notifications -->
+      <section class="panel hidden" id="notificationsPanel">
+        <button class="panel-close" type="button" onclick="document.getElementById('notificationsPanel').classList.add('hidden')">✕</button>
+        <h3>🔔 Notifications</h3>
+        <div id="notifications_content"></div>
+        <p class="muted">For demonstration purpose only</p>
+      </section>
+
+      <!-- Student Alerts Details -->
+      <section class="panel hidden" id="studentAlertsPanel">
+        <button class="panel-close" type="button" onclick="document.getElementById('studentAlertsPanel').classList.add('hidden')">✕</button>
+        <h3>⚠️ Student Alerts Details</h3>
+        <div id="student_alerts_content"></div>
+        <p class="muted">For demonstration purpose only</p>
+      </section>
+
+      <!-- Alerts -->
+      <section class="panel hidden" id="alertsPanel">
+        <button class="panel-close" type="button" onclick="document.getElementById('alertsPanel').classList.add('hidden')">✕</button>
+        <h3>📢 Alerts</h3>
+        <ul id="alerts_list"></ul>
+        <p class="muted">For demonstration purpose only</p>
+      </section>
+
+      <!-- Database Counts -->
+      <section class="panel hidden" id="countsPanel">
+        <button class="panel-close" type="button" onclick="document.getElementById('countsPanel').classList.add('hidden')">✕</button>
+        <h3>📊 Database Counts</h3>
+        <p>Students: <strong id="student_count"></strong></p>
+        <p>Teachers: <strong id="teacher_count"></strong></p>
+        <p>Security Guards: <strong id="guard_count"></strong></p>
+      </section>
+
+      <!-- Add Student -->
+      <section class="panel hidden" id="addStudentPanel">
+        <button class="panel-close" type="button" onclick="document.getElementById('addStudentPanel').classList.add('hidden')">✕</button>
+        <h3>➕ Add Authorized Student</h3>
+        <form id="addStudentForm">
+          <label>Name</label>
+          <input id="sname" required>
+          <label>Parent</label>
+          <input id="sparent">
+          <label class="row"><input id="sauth" type="checkbox" checked> Authorized</label>
+          <button type="submit">Add Student</button>
+        </form>
+      </section>
+
+      <!-- Teachers Management -->
+      <section class="panel hidden" id="teachersPanel">
+        <button class="panel-close" type="button" onclick="document.getElementById('teachersPanel').classList.add('hidden')">✕</button>
+        <h3>👨‍🏫 Teachers Management</h3>
+        <div id="teachers_list"></div>
+        <hr style="margin:16px 0;border:none;border-top:1px solid rgba(31,111,235,0.1)">
+        <h4>Add New Teacher</h4>
+        <form id="addTeacherForm">
+          <label>Username</label>
+          <input id="tname" required>
+          <label>Password</label>
+          <input id="tpass" type="password" required>
+          <button type="submit">Add Teacher</button>
+        </form>
+        <p class="muted">For demonstration purpose only</p>
+      </section>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
